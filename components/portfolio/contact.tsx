@@ -85,7 +85,7 @@ export function Contact() {
                 <div>
                   <p className="text-sm text-muted-foreground">Phone</p>
                   <a href="tel:+94722042501" className="text-foreground hover:text-primary transition-colors">
-                    +94 72 204 2501
+                    +94 76 885 5946
                   </a>
                 </div>
               </div>
