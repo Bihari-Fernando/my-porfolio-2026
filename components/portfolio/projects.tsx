@@ -105,6 +105,14 @@ const featuredProjects: Project[] = [
 // Other projects
 const otherProjects: Project[] = [
   {
+    title: "Restaurant Queue System",
+    description:
+      "Scalable restaurant queue management platform with real-time table booking, waitlist management, and order tracking. Engineered 25+ secure REST APIs with JWT auth and JavaMail SMTP for automated notifications. Deployed on AWS EC2 with Docker, MySQL on RDS, Nginx with HTTPS, and GitHub Actions CI/CD.",
+    technologies: ["Spring Boot", "React.js", "MySQL", "AWS", "Docker", "Nginx", "GitHub Actions", "JWT", "Spring Security", "REST APIs", "JavaMail SMTP"],
+    github: "https://github.com/Bihari-Fernando/restaurant",
+    live: "https://my-restaurant.ddns.net",
+  },
+  {
     title: "Remote CleanUpBot",
     description:
       "Automation system to remotely clean logs, cache and temporary files on Linux machines using secure SSH execution.",
