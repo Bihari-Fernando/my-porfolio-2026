@@ -1,7 +1,8 @@
 "use client";
 
-import { Github, ExternalLink, Folder } from "lucide-react";
+import { Github, ExternalLink, Folder, X, Play } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useState, useEffect, useCallback } from "react";
 
 // Define a Project type
 type Project = {
@@ -13,6 +14,65 @@ type Project = {
   image?: string;
   video?: string;
 };
+
+// ─── Lightbox Component ───────────────────────────────────────────────────────
+function VideoLightbox({
+  src,
+  title,
+  onClose,
+}: {
+  src: string;
+  title: string;
+  onClose: () => void;
+}) {
+  const handleKeyDown = useCallback(
+    (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    },
+    [onClose]
+  );
+
+  useEffect(() => {
+    document.addEventListener("keydown", handleKeyDown);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+      document.body.style.overflow = "";
+    };
+  }, [handleKeyDown]);
+
+  return (
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      {/* Close button */}
+      <button
+        onClick={onClose}
+        className="absolute top-4 right-4 text-white/80 hover:text-white transition-colors z-10"
+        aria-label="Close video"
+      >
+        <X className="h-8 w-8" />
+      </button>
+
+      {/* Video container — stop propagation so clicking video itself doesn't close */}
+      <div
+        className="w-full max-w-5xl mx-4"
+        onClick={(e) => e.stopPropagation()}
+      >
+        <p className="text-white/70 text-sm mb-2 font-mono">{title}</p>
+        <video
+          src={src}
+          className="w-full rounded-xl shadow-2xl"
+          autoPlay
+          controls
+          loop
+          playsInline
+        />
+      </div>
+    </div>
+  );
+}
 
 // Featured projects
 const featuredProjects: Project[] = [
@@ -74,6 +134,8 @@ const otherProjects: Project[] = [
 ];
 
 export function Projects() {
+  const [lightbox, setLightbox] = useState<{ src: string; title: string } | null>(null);
+
   return (
     <section id="projects" className="py-24 px-4 sm:px-6 lg:px-8">
       <div className="max-w-6xl mx-auto">
@@ -87,27 +149,42 @@ export function Projects() {
         <div className="space-y-20 mb-24">
           {featuredProjects.map((project, index) => (
             <div key={project.title} className="grid lg:grid-cols-2 gap-10 items-center">
+
               {/* Project Media */}
               <div className={`${index % 2 === 1 ? "lg:order-2" : ""}`}>
                 <div className="relative group">
                   <div className="aspect-video bg-secondary rounded-xl overflow-hidden shadow-lg">
                     {project.video ? (
-                      <video
-                        src={project.video}
-                        className="w-full h-full object-cover"
-                        muted
-                        loop
-                        playsInline
-                        preload="metadata"
-                        onMouseEnter={(e) => {
-                          e.currentTarget.currentTime = 0;
-                          e.currentTarget.play();
-                        }}
-                        onMouseLeave={(e) => {
-                          e.currentTarget.pause();
-                          e.currentTarget.currentTime = 0;
-                        }}
-                      />
+                      <>
+                        <video
+                          src={project.video}
+                          className="w-full h-full object-cover"
+                          muted
+                          loop
+                          playsInline
+                          preload="metadata"
+                          onMouseEnter={(e) => {
+                            e.currentTarget.currentTime = 0;
+                            e.currentTarget.play();
+                          }}
+                          onMouseLeave={(e) => {
+                            e.currentTarget.pause();
+                            e.currentTarget.currentTime = 0;
+                          }}
+                        />
+                        {/* Clickable overlay with play icon */}
+                        <button
+                          onClick={() =>
+                            setLightbox({ src: project.video!, title: project.title })
+                          }
+                          className="absolute inset-0 flex items-center justify-center bg-black/0 group-hover:bg-black/30 transition-colors cursor-pointer"
+                          aria-label={`Play ${project.title} demo`}
+                        >
+                          <div className="opacity-0 group-hover:opacity-100 transition-opacity bg-black/60 rounded-full p-4">
+                            <Play className="h-8 w-8 text-white fill-white" />
+                          </div>
+                        </button>
+                      </>
                     ) : project.image ? (
                       <img
                         src={project.image}
@@ -119,18 +196,13 @@ export function Projects() {
                 </div>
               </div>
 
-              {/* Project Content */}
+              {/* Project Content — unchanged */}
               <div className={`${index % 2 === 1 ? "lg:order-1" : ""}`}>
                 <p className="text-primary font-mono text-sm mb-2">Featured Project</p>
-
                 <h3 className="text-2xl font-bold text-foreground mb-4">{project.title}</h3>
-
-                {/* Description */}
                 <div className="bg-card border border-border rounded-xl p-6 shadow-md mb-5">
                   <p className="text-muted-foreground leading-relaxed">{project.description}</p>
                 </div>
-
-                {/* Technologies */}
                 <div className="flex flex-wrap gap-3 mb-5">
                   {project.technologies.map((tech) => (
                     <span
@@ -141,28 +213,17 @@ export function Projects() {
                     </span>
                   ))}
                 </div>
-
-                {/* Links */}
                 <div className="flex gap-5">
                   {project.github && (
-                    <a
-                      href={project.github}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-                    >
+                    <a href={project.github} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                       <Github className="h-5 w-5" />
                       <span className="text-sm">Code</span>
                     </a>
                   )}
-
                   {project.live && (
-                    <a
-                      href={project.live}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors"
-                    >
+                    <a href={project.live} target="_blank" rel="noopener noreferrer"
+                      className="flex items-center gap-2 text-muted-foreground hover:text-primary transition-colors">
                       <ExternalLink className="h-5 w-5" />
                       <span className="text-sm">Live Demo</span>
                     </a>
@@ -237,6 +298,15 @@ export function Projects() {
           </Button>
         </div>
       </div>
+
+      {/* Lightbox */}
+      {lightbox && (
+        <VideoLightbox
+          src={lightbox.src}
+          title={lightbox.title}
+          onClose={() => setLightbox(null)}
+        />
+      )}
     </section>
   );
 }
