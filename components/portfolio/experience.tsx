@@ -1,186 +1,120 @@
-"use client"
-
-import { useState } from "react"
-import { cn } from "@/lib/utils"
-import { ExternalLink } from "lucide-react"
+import { BriefcaseBusiness, Users } from "lucide-react";
 
 const experiences = [
   {
-    company: "Deviitor (Pvt) Ltd",
-    role: "Trainee Software Developer",
-    period: "Nov 2024 — Jan 2025",
-    location: "Sri Lanka",
-    url: "#",
-    description: [
-      "Fixed production-level bugs in Electron desktop applications improving stability and usability",
-      "Developed backend features and REST APIs using Laravel",
-      "Worked with logging systems and debugging tools to identify system issues",
-      "Collaborated with senior developers in an Agile environment",
-      "Improved understanding of real-world software engineering practices"
+    organization: "Sri Lanka Ports Authority (MPMA)",
+    role: "Software Engineer Intern",
+    period: "Jul 2026 — Jan 2027",
+    type: "Industry",
+    icon: BriefcaseBusiness,
+    responsibilities: [
+      "Develop and maintain enterprise full-stack applications using React, Node.js, Express.js, and MySQL.",
+      "Build ERP modules for course costing, course registration, batch management, and lecturer administration.",
+      "Implement REST APIs, transactional database workflows, and automated tests.",
+      "Deploy and maintain applications on Linux servers using Nginx; support production releases, server configuration, and issue resolution.",
     ],
     technologies: [
-      "Laravel",
-      "PHP",
-      "Electron",
-      "JavaScript",
+      "React",
+      "Node.js",
+      "Express.js",
       "MySQL",
-      "Git"
+      "REST APIs",
+      "Linux",
+      "Nginx",
     ],
   },
   {
-    company: "IEEE Computer Society",
+    organization: "Deviitor (Pvt) Ltd",
+    role: "Trainee Software Developer",
+    period: "Nov 2024 — Apr 2025",
+    type: "Industry",
+    icon: BriefcaseBusiness,
+    responsibilities: [
+      "Developed and maintained backend REST APIs using Laravel.",
+      "Worked on Electron-based desktop applications.",
+      "Diagnosed and resolved application issues through systematic debugging and log analysis.",
+      "Collaborated with senior developers in an Agile development environment.",
+    ],
+    technologies: ["Laravel", "PHP", "Electron", "JavaScript", "MySQL", "Git"],
+  },
+  {
+    organization: "IEEE Computer Society, University of Jaffna",
     role: "Secretary & Webmaster",
     period: "2025 — 2026",
-    location: "University Leadership",
-    url: "#",
-    description: [
-      "Organizing technical events and career preparation sessions for students",
-      "Coordinating teams and managing technical activities",
-      "Managing web platforms and technical content",
-      "Supporting student professional development initiatives",
-      "Developing leadership, communication, and project coordination skills"
+    type: "Leadership",
+    icon: Users,
+    responsibilities: [
+      "Led 8+ technical workshops involving cross-functional teams, reaching 100+ participants.",
+      "Managed and maintained the IEEE Computer Society chapter website.",
     ],
-    technologies: [
-      "Leadership",
-      "Project Coordination",
-      "Technical Communication",
-      "Event Management"
-    ],
-  }
-]
+    technologies: ["Technical Workshops", "Web Development", "Leadership"],
+  },
+];
 
 export function Experience() {
-  const [activeTab, setActiveTab] = useState(0)
-
   return (
-    <section id="experience" className="py-24 px-4 sm:px-6 lg:px-8">
-
-      <div className="max-w-6xl mx-auto">
-
-        <div className="flex items-center gap-4 mb-12">
-          <span className="text-primary font-mono">03.</span>
-
-          <h2 className="text-3xl font-bold text-foreground">
-            Work Experience
-          </h2>
-
-          <div className="flex-1 h-px bg-border" />
+    <section id="experience" className="section-shell bg-card/30">
+      <div className="section-container">
+        <div className="section-heading">
+          <p className="section-kicker">02 / EXPERIENCE</p>
+          <h2 className="section-title">Work that ships</h2>
+          <p className="section-intro">
+            Industry experience across enterprise applications, backend
+            development, and production support.
+          </p>
         </div>
 
-
-        <div className="flex flex-col md:flex-row gap-8">
-
-          {/* Tabs */}
-          <div className="flex md:flex-col overflow-x-auto md:overflow-visible border-b md:border-b-0 md:border-l border-border">
-
-            {experiences.map((exp, index) => (
-
-              <button
-                key={exp.company}
-                onClick={() => setActiveTab(index)}
-
-                className={cn(
-                  "px-4 py-3 text-left text-sm font-mono whitespace-nowrap transition-all",
-                  "border-b-2 md:border-b-0 md:border-l-2 -mb-px md:mb-0 md:-ml-px",
-
-                  activeTab === index
-                    ? "text-primary border-primary bg-primary/5"
-                    : "text-muted-foreground border-transparent hover:text-foreground hover:bg-secondary/50"
-                )}
-              >
-                {exp.company}
-
-              </button>
-
-            ))}
-
-          </div>
-
-
-          {/* Content */}
-          <div className="flex-1 min-h-[350px]">
-
-            {experiences.map((exp, index) => (
-
-              <div
-                key={exp.company}
-
-                className={cn(
-                  "space-y-4",
-                  activeTab === index ? "block" : "hidden"
-                )}
-              >
-
-                <div>
-
-                  <h3 className="text-xl font-semibold text-foreground">
-                    {exp.role}{" "}
-
-                    <span className="text-primary">
-                      @ {exp.company}
-                    </span>
-
-                  </h3>
-
-                  <p className="text-muted-foreground font-mono text-sm">
-                    {exp.period} | {exp.location}
-                  </p>
-
-                </div>
-
-
-                <ul className="space-y-3">
-
-                  {exp.description.map((item, i) => (
-
-                    <li
-                      key={i}
-                      className="flex gap-3 text-muted-foreground"
-                    >
-
-                      <span className="text-primary mt-1.5">
-                        ▹
-                      </span>
-
-                      <span>
-                        {item}
-                      </span>
-
-                    </li>
-
-                  ))}
-
-                </ul>
-
-
-                <div className="flex flex-wrap gap-2 pt-4">
-
-                  {exp.technologies.map((tech) => (
-
-                    <span
-                      key={tech}
-
-                      className="px-3 py-1 text-xs font-mono bg-primary/10 text-primary rounded-full"
-                    >
-
-                      {tech}
-
-                    </span>
-
-                  ))}
-
-                </div>
-
+        <div className="relative space-y-5 before:absolute before:bottom-8 before:left-[1.1rem] before:top-8 before:w-px before:bg-border md:before:left-[10.3rem]">
+          {experiences.map((experience) => (
+            <article
+              key={`${experience.organization}-${experience.role}`}
+              className="relative grid gap-4 rounded-xl border border-border bg-background/80 p-5 pl-14 sm:p-6 sm:pl-14 md:grid-cols-[9rem_1fr] md:gap-8 md:pl-6"
+            >
+              <div className="absolute left-[0.4rem] top-6 z-10 flex h-6 w-6 items-center justify-center rounded-full border border-primary/50 bg-background text-primary md:left-[9.55rem]">
+                <experience.icon aria-hidden="true" className="h-3 w-3" />
               </div>
 
-            ))}
+              <div className="md:pr-4">
+                <p className="font-mono text-xs text-primary">
+                  {experience.type.toUpperCase()}
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                  {experience.period}
+                </p>
+              </div>
 
-          </div>
-
+              <div>
+                <h3 className="text-lg font-semibold text-foreground">
+                  {experience.role}
+                </h3>
+                <p className="mt-1 text-sm font-medium text-primary">
+                  {experience.organization}
+                </p>
+                <ul className="mt-4 space-y-2">
+                  {experience.responsibilities.map((responsibility) => (
+                    <li
+                      key={responsibility}
+                      className="flex gap-3 text-sm leading-6 text-muted-foreground"
+                    >
+                      <span aria-hidden="true" className="text-primary">
+                        —
+                      </span>
+                      <span>{responsibility}</span>
+                    </li>
+                  ))}
+                </ul>
+                <div className="mt-5 flex flex-wrap gap-2">
+                  {experience.technologies.map((technology) => (
+                    <span key={technology} className="tech-chip">
+                      {technology}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            </article>
+          ))}
         </div>
-
       </div>
-
     </section>
-  )
+  );
 }

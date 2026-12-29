@@ -1,103 +1,86 @@
-import { Code2, Brain, Database, Globe } from "lucide-react"
+import { Braces, Database, Server, Workflow } from "lucide-react";
 
 const highlights = [
   {
-    icon: Code2,
-    title: "Full Stack Development",
-    description: "Building secure and scalable web applications using React, Next.js, Laravel, and Express",
+    icon: Braces,
+    title: "Full-stack delivery",
+    description:
+      "Building end-to-end applications with React, Node.js, Express.js, and modern frontend tooling.",
   },
   {
-    icon: Brain,
-    title: "AI & Machine Learning",
-    description: "Developing intelligent systems and researching lightweight AI models for real-world applications",
+    icon: Server,
+    title: "Backend engineering",
+    description:
+      "Designing REST APIs, authentication, business workflows, and production-ready services.",
   },
   {
     icon: Database,
-    title: "Backend & Databases",
-    description: "Designing REST APIs, authentication systems, and database-driven applications",
+    title: "Data & transactions",
+    description:
+      "Working with relational and NoSQL databases, schema design, and transactional workflows.",
   },
   {
-    icon: Globe,
-    title: "Software Engineering",
-    description: "Debugging production systems, improving performance, and applying clean engineering practices",
+    icon: Workflow,
+    title: "Production systems",
+    description:
+      "Testing and deploying applications on Linux servers, with Nginx and CI/CD tooling.",
   },
-]
+];
 
 export function About() {
   return (
-    <section id="about" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-4 mb-12">
-          <span className="text-primary font-mono">01.</span>
-          <h2 className="text-3xl font-bold text-foreground">About Me</h2>
-          <div className="flex-1 h-px bg-border" />
+    <section id="about" className="section-shell">
+      <div className="section-container">
+        <div className="section-heading">
+          <p className="section-kicker">01 / ABOUT</p>
+          <h2 className="section-title">Engineering useful software</h2>
+          <p className="section-intro">
+            A practical, end-to-end approach to designing, building, and
+            operating web applications.
+          </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          <div className="space-y-6">
-            <p className="text-muted-foreground leading-relaxed">
-              I am a Computer Science undergraduate with hands-on experience in full-stack web development and software engineering. I have worked extensively with React, Next.js, Express.js, Laravel, Python, and both SQL and NoSQL to build scalable, secure, and efficient applications, focusing on clean code, modular architecture, and user-friendly interfaces.
+        <div className="grid gap-12 lg:grid-cols-[1fr_1fr] lg:gap-16">
+          <div className="space-y-5 text-base leading-8 text-muted-foreground">
+            <p>
+              I am pursuing a B.Sc. (Hons) in Computer Science at the University
+              of Jaffna. Through hands-on industry experience, I have
+              contributed to enterprise applications and operational workflows
+              used in a real organizational environment.
             </p>
-
-            <p className="text-muted-foreground leading-relaxed">
-              I am highly passionate about Artificial Intelligence, Machine Learning, and Data Science, and I actively explore AI/ML applications by developing projects that leverage real-world datasets and problem-solving techniques. My strong foundation in Data Structures, Algorithms, and Object-Oriented Programming (OOP) enables me to design optimized and reliable software solutions.
+            <p>
+              My work spans full-stack development, backend engineering,
+              database design, REST API development, automated testing, and
+              deployment. I have built with React, Node.js, Express.js, MySQL,
+              Laravel, and Java/Spring Boot, and have supported releases and
+              application maintenance on Linux servers.
             </p>
-
-            <p className="text-muted-foreground leading-relaxed">
-              In addition to technical skills, I actively contribute to the tech community through IEEE leadership roles and technical initiatives, demonstrating teamwork, leadership, and a commitment to sharing knowledge and fostering innovation. I am driven to continuously learn and apply emerging technologies, and I am seeking an internship in Software Engineering, AI/ML, or Data Science to gain practical industry experience, contribute to impactful projects, and further develop my technical expertise.
+            <p>
+              I am interested in scalable software systems and the engineering
+              decisions behind reliable products: clear APIs, safe data
+              workflows, thoughtful testing, and maintainable code.
             </p>
-
-            <div className="pt-4">
-              <h3 className="text-foreground font-semibold mb-4">
-                Technologies I work with:
-              </h3>
-
-              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 font-mono text-sm">
-                {[
-                  "Python",
-                  "JavaScript",
-                  "TypeScript",
-                  "React",
-                  "Next.js",
-                  "Laravel",
-                  "Express.js",
-                  "MongoDB",
-                  "MySQL",
-                  "TensorFlow",
-                  "PyTorch",
-                  "Git",
-                ].map((tech) => (
-                  <div key={tech} className="flex items-center gap-2">
-                    <span className="text-primary">▹</span>
-                    <span className="text-muted-foreground">{tech}</span>
-                  </div>
-                ))}
-              </div>
-            </div>
           </div>
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+          <div className="grid gap-3 sm:grid-cols-2">
             {highlights.map((item) => (
-              <div
+              <article
                 key={item.title}
-                className="p-6 bg-card border border-border rounded-lg hover:border-primary/50 transition-colors group"
+                className="rounded-xl border border-border bg-card/70 p-5 transition-colors hover:border-primary/40"
               >
-                <item.icon className="h-10 w-10 text-primary mb-4 group-hover:scale-110 transition-transform" />
-
-                <h3 className="text-foreground font-semibold mb-2">
-                  {item.title}
-                </h3>
-
-                <p className="text-muted-foreground text-sm">
+                <item.icon
+                  aria-hidden="true"
+                  className="mb-5 h-5 w-5 text-primary"
+                />
+                <h3 className="font-semibold text-foreground">{item.title}</h3>
+                <p className="mt-2 text-sm leading-6 text-muted-foreground">
                   {item.description}
                 </p>
-
-              </div>
+              </article>
             ))}
           </div>
-
         </div>
       </div>
     </section>
-  )
+  );
 }

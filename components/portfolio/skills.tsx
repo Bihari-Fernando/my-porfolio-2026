@@ -1,122 +1,151 @@
-"use client"
+import {
+  BrainCircuit,
+  Braces,
+  CloudCog,
+  Database,
+  PanelsTopLeft,
+  Server,
+  TestTubeDiagonal,
+  Wrench,
+  type LucideIcon,
+} from "lucide-react";
 
-const skillCategories = [
+const skillCategories: {
+  title: string;
+  icon: LucideIcon;
+  skills: string[];
+}[] = [
   {
     title: "Programming Languages",
-    skills: [
-      "Java",
-      "Python",
-      "JavaScript",
-      "TypeScript",
-      "PHP",
-      "SQL",
-      "C++",
-    ],
+    icon: Braces,
+    skills: ["Java", "JavaScript", "TypeScript", "Python", "SQL"],
   },
   {
-    title: "Frameworks & Libraries",
+    title: "Frontend",
+    icon: PanelsTopLeft,
     skills: [
       "React.js",
       "Next.js",
-      "Node.js",
-      "Express.js",
-      "Laravel",
-      "Flask",
-      "React Native",
+      "Vue.js",
+      "HTML5",
+      "CSS3",
       "Tailwind CSS",
+      "Responsive Web Design",
+    ],
+  },
+  {
+    title: "Backend",
+    icon: Server,
+    skills: [
       "Spring Boot",
       "Spring Security",
+      "Node.js",
+      "Express.js",
+      "Flask",
+      "REST APIs",
+      "JWT",
+      "RBAC",
     ],
   },
   {
     title: "Databases",
+    icon: Database,
     skills: [
       "MySQL",
-      "MongoDB",
       "PostgreSQL",
+      "MongoDB",
+      "Supabase",
+      "Database Design",
+      "Transactions",
     ],
   },
   {
     title: "Cloud & DevOps",
+    icon: CloudCog,
     skills: [
       "AWS EC2",
       "AWS RDS",
-      "Azure",
-      "Google Cloud Platform (GCP)",
       "Docker",
-      "Nginx",
       "GitHub Actions",
-      "CI/CD Pipelines",
-      "Linux Server Administration",
-      "SSH",
-    ],
-  },
-  {
-    title: "AI & Machine Learning",
-    skills: [
-      "TensorFlow",
-      "PyTorch",
-      "Scikit-learn",
-      "OpenAI API",
-      "Gemini API",
-    ],
-  },
-  {
-    title: "Tools & Platforms",
-    skills: [
-      "Git",
-      "GitHub",
-      "Postman",
-      "Figma",
+      "CI/CD",
+      "Nginx",
       "Linux",
-      "Electron",
-      "Paramiko",
-      "JWT",
-      "SSL/HTTPS (Let's Encrypt)",
     ],
   },
   {
     title: "Testing",
+    icon: TestTubeDiagonal,
+    skills: ["Vitest", "PyTest", "Postman", "Unit Testing", "API Testing"],
+  },
+  {
+    title: "AI & LLM",
+    icon: BrainCircuit,
     skills: [
-      "Unit Testing",
-      "PyTest",
+      "Gemini API",
+      "OpenAI API",
+      "RAG",
+      "ChromaDB",
+      "Embeddings",
+      "TensorFlow",
     ],
   },
-]
+  {
+    title: "Development Tools",
+    icon: Wrench,
+    skills: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "IntelliJ IDEA",
+      "Jira",
+      "Figma",
+      "GitHub Copilot",
+      "Cursor",
+      "Claude Code",
+      "ChatGPT",
+    ],
+  },
+];
 
 export function Skills() {
   return (
-    <section id="skills" className="py-24 px-4 sm:px-6 lg:px-8 bg-card/50">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-4 mb-12">
-          <span className="text-primary font-mono">02.</span>
-          <h2 className="text-3xl font-bold text-foreground">Skills & Expertise</h2>
-          <div className="flex-1 h-px bg-border" />
+    <section id="skills" className="section-shell bg-card/30">
+      <div className="section-container">
+        <div className="section-heading">
+          <p className="section-kicker">04 / TOOLKIT</p>
+          <h2 className="section-title">Technical skills</h2>
+          <p className="section-intro">
+            Tools and technologies used across full-stack development,
+            deployment, testing, and applied AI.
+          </p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
           {skillCategories.map((category) => (
-            <div
+            <article
               key={category.title}
-              className="bg-card border border-border rounded-xl p-6 hover:shadow-lg hover:-translate-y-1 transition duration-300"
+              className="rounded-xl border border-border bg-background/80 p-5 transition-colors hover:border-primary/40"
             >
-              <h3 className="text-xl font-semibold mb-6 text-foreground">
-                {category.title}
-              </h3>
-              <div className="flex flex-wrap gap-3">
+              <div className="flex items-center gap-3">
+                <category.icon
+                  aria-hidden="true"
+                  className="h-5 w-5 text-primary"
+                />
+                <h3 className="font-semibold text-foreground">
+                  {category.title}
+                </h3>
+              </div>
+              <div className="mt-5 flex flex-wrap gap-2">
                 {category.skills.map((skill) => (
-                  <span
-                    key={skill}
-                    className="px-4 py-2 bg-secondary text-muted-foreground text-sm rounded-lg hover:bg-primary hover:text-primary-foreground transition"
-                  >
+                  <span key={skill} className="tech-chip">
                     {skill}
                   </span>
                 ))}
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>
     </section>
-  )
+  );
 }

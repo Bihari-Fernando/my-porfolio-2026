@@ -20,6 +20,10 @@ You can start editing the page by modifying `app/page.tsx`. The page auto-update
 
 This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
 
+## Portfolio assets
+
+Add your CV PDF at `public/resume.pdf`. The “Download CV” buttons in the hero and navigation link to this file and download it.
+
 ## Learn More
 
 To learn more about Next.js, take a look at the following resources:

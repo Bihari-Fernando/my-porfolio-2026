@@ -1,31 +1,45 @@
 import type { Metadata } from 'next'
 import { Geist, Geist_Mono } from 'next/font/google'
 import { Analytics } from '@vercel/analytics/next'
+import { ThemeProvider } from '@/components/theme-provider'
 import './globals.css'
 
-const _geist = Geist({ subsets: ["latin"] });
-const _geistMono = Geist_Mono({ subsets: ["latin"] });
+const geist = Geist({ subsets: ["latin"], variable: "--font-geist-sans" });
+const geistMono = Geist_Mono({
+  subsets: ["latin"],
+  variable: "--font-geist-mono",
+});
 
 export const metadata: Metadata = {
-  title: 'Bihari Fernando | Software Engineer & AI/ML Developer',
-  description: 'Professional portfolio of a Full Stack Developer, AI/ML Engineer, and Data Scientist. Explore projects, skills, and experience.',
-  generator: 'v0.app',
+  metadataBase: new URL('https://itsbihari.vercel.app'),
+  title: 'Bihari Fernando | Full Stack Software Engineer',
+  description:
+    'Portfolio of Bihari Fernando, a Full Stack Software Engineer working with Java, Spring Boot, React, and Node.js. Explore enterprise projects, experience, and technical skills.',
   icons: {
-    icon: [
+    icon: '/favicon.ico',
+  },
+  openGraph: {
+    type: 'website',
+    url: 'https://itsbihari.vercel.app',
+    siteName: 'Bihari Fernando Portfolio',
+    title: 'Bihari Fernando | Full Stack Software Engineer',
+    description:
+      'Full Stack Software Engineer building enterprise applications, ERP workflows, and secure APIs.',
+    images: [
       {
-        url: '/icon-light-32x32.png',
-        media: '(prefers-color-scheme: light)',
-      },
-      {
-        url: '/icon-dark-32x32.png',
-        media: '(prefers-color-scheme: dark)',
-      },
-      {
-        url: '/icon.svg',
-        type: 'image/svg+xml',
+        url: '/profile.jpg',
+        width: 640,
+        height: 640,
+        alt: 'Bihari Fernando',
       },
     ],
-    apple: '/apple-icon.png',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Bihari Fernando | Full Stack Software Engineer',
+    description:
+      'Full Stack Software Engineer building enterprise applications, ERP workflows, and secure APIs.',
+    images: ['/profile.jpg'],
   },
 }
 
@@ -35,10 +49,12 @@ export default function RootLayout({
   children: React.ReactNode
 }>) {
   return (
-    <html lang="en">
-      <body className="font-sans antialiased">
-        {children}
-        <Analytics />
+    <html lang="en" suppressHydrationWarning>
+      <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
+        <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
+          {children}
+          <Analytics />
+        </ThemeProvider>
       </body>
     </html>
   )

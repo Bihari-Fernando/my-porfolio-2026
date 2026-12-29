@@ -1,50 +1,48 @@
-'use client'
-import { useState, useEffect } from "react";
-import { Award, ExternalLink, Calendar, X } from "lucide-react";
+"use client";
+
+import Image from "next/image";
+import { useEffect, useState } from "react";
+import { Award, Calendar, ExternalLink, X } from "lucide-react";
 
 const certifications = [
   {
-    title: "Introduction to Large Language Models",
-    issuer: "Google Cloud",
-    date: "2024",
-    credentialUrl: "https://www.skills.google/public_profiles/81464639-3ad2-464a-917e-7b7a7c7d76bc/badges/8490309",
-    logoUrl: "/certificates/llm.png",
-  },
-  {
     title: "AI/ML Engineer – Stage 1 & 2",
-    issuer: "SLIIT University",
+    issuer: "SLIIT",
     date: "2025",
-    credentialUrl: "#",
-    logoUrl: "/certificates/AIML1.png",
-  },
-  {
-    title: "Mastering Deep Learning Workshop",
-    issuer: "IEEE Computer Society – University of Jaffna",
-    date: "2024",
-    credentialUrl: "#",
-    logoUrl: "/certificates/deepL.jpg",
-  },
-  {
-    title: "TECHXCELERATE: Test Automation Workshop",
-    issuer: "IEEE Student Branch – University of Jaffna",
-    date: "2026",
-    credentialUrl: "#",
-    logoUrl: "/certificates/tech.jpg",
+    logoUrl: "/certificates/AIMl1.png",
   },
   {
     title: "Introduction to GitOps (LFS169)",
     issuer: "The Linux Foundation",
     date: "2026",
     credentialId: "LF-hh1rhl1jfu",
-    credentialUrl: "#",
     logoUrl: "/certificates/linux.png",
+  },
+  {
+    title: "Introduction to Large Language Models",
+    issuer: "Google Cloud",
+    date: "2024",
+    credentialUrl:
+      "https://www.skills.google/public_profiles/81464639-3ad2-464a-917e-7b7a7c7d76bc/badges/8490309",
+    logoUrl: "/certificates/llm.png",
+  },
+  {
+    title: "Mastering Deep Learning Workshop",
+    issuer: "IEEE Computer Society – University of Jaffna",
+    date: "2024",
+    logoUrl: "/certificates/deepL.jpg",
+  },
+  {
+    title: "TECHXCELERATE: Test Automation Workshop",
+    issuer: "IEEE Student Branch – University of Jaffna",
+    date: "2026",
+    logoUrl: "/certificates/tech.jpg",
   },
   {
     title: "Python for Beginners",
     issuer: "University of Moratuwa",
     date: "2026",
     credentialId: "WfplPkpMkF",
-    credentialUrl: "#",
     logoUrl: "/certificates/python.png",
   },
 ];
@@ -53,148 +51,144 @@ const awards = [
   {
     title: "Top 5 Team – FuelAsia International Innovation Competition",
     description:
-      "Selected among the top 5 teams for developing an innovative technology solution in an international innovation competition.",
+      "Selected among the top five teams in an international innovation competition.",
     year: "2024",
   },
   {
-    title: "Finalist – HackLike a Girl (SLASSCOM)",
+    title: "Finalist – Hack Like a Girl, SLASSCOM",
     description:
-      "Recognized as a finalist team in a national level innovation competition focused on technology solutions.",
+      "Reached the finalist stage of the SLASSCOM Hack Like a Girl competition.",
     year: "2024",
-  },
-  {
-    title: "Secretary – IEEE Computer Society",
-    description:
-      "Leading technical initiatives, coordinating events, and supporting student professional development activities.",
-    year: "2025",
-  },
-  {
-    title: "Webmaster – IEEE Computer Society",
-    description:
-      "Managed technical platforms, websites, and digital content for IEEE Computer Society activities.",
-    year: "2025",
   },
 ];
 
 export function Achievements() {
   const [selectedCert, setSelectedCert] = useState<string | null>(null);
 
-  // Close modal on ESC
   useEffect(() => {
-    const handleEsc = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setSelectedCert(null);
+    const handleEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setSelectedCert(null);
     };
-    window.addEventListener("keydown", handleEsc);
-    return () => window.removeEventListener("keydown", handleEsc);
+
+    window.addEventListener("keydown", handleEscape);
+    return () => window.removeEventListener("keydown", handleEscape);
   }, []);
 
   return (
-    <section id="achievements" className="py-24 px-4 sm:px-6 lg:px-8 bg-card/50">
-      <div className="max-w-6xl mx-auto">
-        {/* Header */}
-        <div className="flex items-center gap-4 mb-12">
-          <span className="text-primary font-mono">06.</span>
-          <h2 className="text-3xl font-bold text-foreground">
-            Achievements & Certifications
-          </h2>
-          <div className="flex-1 h-px bg-border" />
+    <section id="achievements" className="section-shell bg-card/30">
+      <div className="section-container">
+        <div className="section-heading">
+          <p className="section-kicker">06 / RECOGNITION</p>
+          <h2 className="section-title">Certifications & achievements</h2>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
-          {/* Certifications */}
+        <div className="grid gap-12 lg:grid-cols-2">
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2">
-              <Award className="h-5 w-5 text-primary" />
+            <h3 className="mb-5 flex items-center gap-2 text-lg font-semibold text-foreground">
+              <Award aria-hidden="true" className="h-5 w-5 text-primary" />
               Certifications
             </h3>
-
-            <div className="grid gap-4">
-              {certifications.map((cert) => (
-                <a
-                  key={cert.title}
-                  href={cert.credentialUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-4 bg-card border border-border rounded-lg hover:border-primary/50 transition-colors group"
+            <div className="grid gap-3">
+              {certifications.map((certification) => (
+                <article
+                  key={certification.title}
+                  className="flex items-center gap-4 rounded-lg border border-border bg-background/80 p-4"
                 >
-                  {/* Certificate Image */}
-                  <div
-                    className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center flex-shrink-0 cursor-pointer overflow-hidden"
-                    onClick={(e) => {
-                      e.preventDefault();
-                      setSelectedCert(cert.logoUrl);
-                    }}
+                  <button
+                    type="button"
+                    onClick={() => setSelectedCert(certification.logoUrl)}
+                    className="relative h-12 w-12 shrink-0 overflow-hidden rounded-md bg-secondary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary"
+                    aria-label={`View ${certification.title} certificate`}
                   >
-                    <img
-                      src={cert.logoUrl}
-                      alt={`${cert.title} logo`}
-                      className="w-full h-full object-contain"
+                    <Image
+                      src={certification.logoUrl}
+                      alt=""
+                      fill
+                      sizes="48px"
+                      className="object-contain"
                     />
-                  </div>
-
-                  {/* Info */}
-                  <div className="flex-1 min-w-0">
-                    <h4 className="text-foreground font-medium truncate group-hover:text-primary transition-colors">
-                      {cert.title}
+                  </button>
+                  <div className="min-w-0 flex-1">
+                    <h4 className="font-medium leading-5 text-foreground">
+                      {certification.title}
                     </h4>
-                    <div className="flex items-center gap-2 text-sm text-muted-foreground">
-                      <span>{cert.issuer}</span>
-                      <span>•</span>
-                      <span>{cert.date}</span>
-                    </div>
+                    <p className="mt-1 text-sm text-muted-foreground">
+                      {certification.issuer} · {certification.date}
+                    </p>
+                    {certification.credentialId && (
+                      <p className="mt-1 font-mono text-xs text-muted-foreground">
+                        ID: {certification.credentialId}
+                      </p>
+                    )}
                   </div>
-
-                  <ExternalLink className="h-4 w-4 text-muted-foreground group-hover:text-primary transition-colors flex-shrink-0" />
-                </a>
+                  {certification.credentialUrl && (
+                    <a
+                      href={certification.credentialUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`View ${certification.title} credential`}
+                      className="shrink-0 text-muted-foreground transition-colors hover:text-primary"
+                    >
+                      <ExternalLink aria-hidden="true" className="h-4 w-4" />
+                    </a>
+                  )}
+                </article>
               ))}
             </div>
           </div>
 
-          {/* Awards */}
           <div>
-            <h3 className="text-xl font-semibold text-foreground mb-6 flex items-center gap-2">
-              <Award className="h-5 w-5 text-primary" />
-              Leadership & Achievements
+            <h3 className="mb-5 flex items-center gap-2 text-lg font-semibold text-foreground">
+              <Award aria-hidden="true" className="h-5 w-5 text-primary" />
+              Awards
             </h3>
-
-            <div className="space-y-6">
+            <div className="space-y-3">
               {awards.map((award) => (
-                <div
+                <article
                   key={award.title}
-                  className="relative pl-6 border-l-2 border-border hover:border-primary/50 transition-colors"
+                  className="rounded-lg border border-border bg-background/80 p-5"
                 >
-                  <div className="absolute -left-2 top-0 w-4 h-4 bg-primary rounded-full" />
-                  <div className="flex items-center gap-2 mb-1">
-                    <h4 className="text-foreground font-medium">{award.title}</h4>
-                  </div>
-                  <div className="flex items-center gap-2 text-sm text-muted-foreground mb-2">
-                    <Calendar className="h-3 w-3" />
-                    <span>{award.year}</span>
-                  </div>
-                  <p className="text-muted-foreground text-sm">{award.description}</p>
-                </div>
+                  <h4 className="font-semibold text-foreground">
+                    {award.title}
+                  </h4>
+                  <p className="mt-2 flex items-center gap-2 text-xs text-muted-foreground">
+                    <Calendar aria-hidden="true" className="h-3.5 w-3.5" />
+                    {award.year}
+                  </p>
+                  <p className="mt-3 text-sm leading-6 text-muted-foreground">
+                    {award.description}
+                  </p>
+                </article>
               ))}
             </div>
           </div>
         </div>
       </div>
 
-      {/* Fullscreen Modal with X button */}
       {selectedCert && (
-        <div className="fixed inset-0 z-50 bg-black/80 flex items-center justify-center p-4">
-          {/* Close Button */}
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Certificate preview"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-5"
+          onClick={() => setSelectedCert(null)}
+        >
           <button
-            className="absolute top-5 right-5 text-white hover:text-red-400 transition-colors"
+            type="button"
+            className="absolute right-5 top-5 text-white transition-colors hover:text-primary"
             onClick={() => setSelectedCert(null)}
+            aria-label="Close certificate preview"
           >
-            <X className="w-8 h-8" />
+            <X className="h-7 w-7" />
           </button>
-
-          {/* Certificate */}
-          <img
+          <Image
             src={selectedCert}
-            alt="Certificate Fullscreen"
-            className="max-h-full max-w-full object-contain rounded-lg shadow-xl transform transition-transform duration-200 scale-100"
+            alt="Certificate"
+            width={1600}
+            height={1200}
+            sizes="(max-width: 768px) 95vw, 80vw"
+            className="max-h-[85vh] w-auto max-w-full rounded-lg object-contain"
+            onClick={(event) => event.stopPropagation()}
           />
         </div>
       )}

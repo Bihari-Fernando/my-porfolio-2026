@@ -4,7 +4,7 @@ import { useState } from "react"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Textarea } from "@/components/ui/textarea"
-import { Mail, MapPin, Phone, Send, Loader2 } from "lucide-react"
+import { Github, Globe, Linkedin, Mail, MapPin, Phone, Send, Loader2 } from "lucide-react"
 import emailjs from "@emailjs/browser"
 
 // Initialize EmailJS once
@@ -34,8 +34,11 @@ export function Contact() {
       )
 
       setSubmitted(true)
-    } catch (error: any) {
-      console.error("Failed to send message:", error?.text || error)
+    } catch (error: unknown) {
+      console.error(
+        "Failed to send message:",
+        error instanceof Error ? error.message : String(error)
+      )
       alert("Failed to send message. Please try again later.")
     }
 
@@ -43,32 +46,24 @@ export function Contact() {
   }
 
   return (
-    <section id="contact" className="py-24 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto">
-        <div className="flex items-center gap-4 mb-12">
-          <span className="text-primary font-mono">07.</span>
-          <h2 className="text-3xl font-bold text-foreground">Get In Touch</h2>
-          <div className="flex-1 h-px bg-border" />
+    <section id="contact" className="section-shell">
+      <div className="section-container">
+        <div className="section-heading">
+          <p className="section-kicker">07 / CONTACT</p>
+          <h2 className="section-title">Let&apos;s connect</h2>
+          <p className="section-intro">
+            For software engineering opportunities, collaboration, or a
+            technical conversation, feel free to reach out.
+          </p>
         </div>
 
-        <div className="grid lg:grid-cols-2 gap-12">
+        <div className="grid gap-10 lg:grid-cols-2 lg:gap-14">
           {/* Contact Info */}
-          <div className="space-y-8">
-            <div>
-              <h3 className="text-2xl font-bold text-foreground mb-4">
-                Let's work together
-              </h3>
-              <p className="text-muted-foreground leading-relaxed">
-                I'm currently seeking Software Engineering, AI/ML or Data Science internship 
-                opportunities. If you have an opportunity, collaboration idea, 
-                or technical discussion, feel free to contact me.
-              </p>
-            </div>
-
-            <div className="space-y-6">
+          <div className="space-y-6">
+            <div className="space-y-4">
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Mail className="h-5 w-5 text-primary" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
+                  <Mail aria-hidden="true" className="h-5 w-5 text-primary" />
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Email</p>
@@ -79,20 +74,20 @@ export function Contact() {
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <Phone className="h-5 w-5 text-primary" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
+                  <Phone aria-hidden="true" className="h-5 w-5 text-primary" />
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Phone</p>
-                  <a href="tel:+94722042501" className="text-foreground hover:text-primary transition-colors">
+                  <a href="tel:+94768855946" className="text-foreground transition-colors hover:text-primary">
                     +94 76 885 5946
                   </a>
                 </div>
               </div>
 
               <div className="flex items-center gap-4">
-                <div className="w-12 h-12 bg-primary/10 rounded-lg flex items-center justify-center">
-                  <MapPin className="h-5 w-5 text-primary" />
+                <div className="flex h-11 w-11 items-center justify-center rounded-lg bg-primary/10">
+                  <MapPin aria-hidden="true" className="h-5 w-5 text-primary" />
                 </div>
                 <div>
                   <p className="text-sm text-muted-foreground">Location</p>
@@ -100,14 +95,44 @@ export function Contact() {
                 </div>
               </div>
             </div>
+
+            <div className="flex flex-wrap gap-x-5 gap-y-3 border-t border-border pt-5">
+              <a
+                href="https://linkedin.com/in/bihari-fernando-567973262"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Linkedin aria-hidden="true" className="h-4 w-4" />
+                LinkedIn
+              </a>
+              <a
+                href="https://github.com/Bihari-Fernando"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Github aria-hidden="true" className="h-4 w-4" />
+                GitHub
+              </a>
+              <a
+                href="https://itsbihari.vercel.app"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 text-sm text-muted-foreground transition-colors hover:text-primary"
+              >
+                <Globe aria-hidden="true" className="h-4 w-4" />
+                Portfolio
+              </a>
+            </div>
           </div>
 
           {/* Contact Form */}
-          <div className="bg-card border border-border rounded-lg p-8">
+          <div className="rounded-xl border border-border bg-card p-5 sm:p-8">
             {submitted ? (
               <div className="flex flex-col items-center justify-center h-full py-12 text-center">
-                <div className="w-16 h-16 bg-primary/10 rounded-full flex items-center justify-center mb-4">
-                  <Send className="h-8 w-8 text-primary" />
+                <div className="mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-primary/10">
+                  <Send aria-hidden="true" className="h-8 w-8 text-primary" />
                 </div>
                 <h4 className="text-xl font-semibold text-foreground mb-2">Message Sent Successfully</h4>
                 <p className="text-muted-foreground">
@@ -133,7 +158,7 @@ export function Contact() {
 
                 <div>
                   <label htmlFor="subject" className="block text-sm font-medium text-foreground mb-2">Subject</label>
-                  <Input id="subject" name="subject" placeholder="Internship / Project discussion" required className="bg-background" />
+                  <Input id="subject" name="subject" placeholder="Role / project discussion" required className="bg-background" />
                 </div>
 
                 <div>

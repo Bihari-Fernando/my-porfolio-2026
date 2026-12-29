@@ -1,147 +1,121 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Button } from "@/components/ui/button";
-import { Github, Linkedin, Mail, ArrowDown } from "lucide-react";
+import Image from "next/image";
 import Link from "next/link";
-
-const roles = ["Software Engineer", "Full Stack Developer", "AI/ML Engineer", "Data Scientist"];
+import { ArrowDown, Github, Linkedin, Mail } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { CVDownloadButton } from "@/components/portfolio/cv-download-button";
 
 export function Hero() {
-  const [currentRole, setCurrentRole] = useState(0);
-  const [displayText, setDisplayText] = useState("");
-  const [isDeleting, setIsDeleting] = useState(false);
-
-  useEffect(() => {
-    const role = roles[currentRole];
-    const timeout = setTimeout(
-      () => {
-        if (!isDeleting) {
-          if (displayText.length < role.length) {
-            setDisplayText(role.slice(0, displayText.length + 1));
-          } else {
-            setTimeout(() => setIsDeleting(true), 2000);
-          }
-        } else {
-          if (displayText.length > 0) {
-            setDisplayText(displayText.slice(0, -1));
-          } else {
-            setIsDeleting(false);
-            setCurrentRole((prev) => (prev + 1) % roles.length);
-          }
-        }
-      },
-      isDeleting ? 50 : 100,
-    );
-    return () => clearTimeout(timeout);
-  }, [displayText, isDeleting, currentRole]);
-
   return (
-    <section className="min-h-screen flex flex-col justify-center pt-16 px-4 sm:px-6 lg:px-8">
-      <div className="max-w-6xl mx-auto w-full">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
-          <div className="space-y-8">
-            <div className="space-y-4">
-              <p className="text-primary font-mono text-sm">Hi, my name is</p>
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold text-foreground leading-tight text-balance">
-                Bihari Fernando
-              </h1>
-              <div className="h-12 sm:h-14">
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl font-semibold text-muted-foreground">
-                  {displayText}
-                  <span className="animate-pulse text-primary">|</span>
-                </h2>
-              </div>
-            </div>
-
-            <p className="text-muted-foreground text-lg max-w-xl leading-relaxed">
-              I build accessible, pixel-perfect digital experiences that blend
-              thoughtful design with robust engineering. Passionate about AI/ML,
-              Data Science, full-stack development, and data-driven solutions.
+    <section className="relative flex min-h-[calc(100svh-4rem)] flex-col justify-center overflow-hidden px-4 pb-12 pt-28 sm:px-6 lg:px-8">
+      <div className="mx-auto grid w-full max-w-6xl items-center gap-12 lg:grid-cols-[1.2fr_0.8fr]">
+        <div className="space-y-8">
+          <div className="space-y-5">
+            <p className="font-mono text-sm tracking-wide text-primary">
+              ENGINEERING ENTERPRISE SOFTWARE
             </p>
-
-            <div className="flex flex-wrap gap-4">
-              <Button asChild size="lg">
-                <Link href="#projects">View My Work</Link>
-              </Button>
-              <Button variant="outline" size="lg" asChild>
-                <Link href="#contact">Get In Touch</Link>
-              </Button>
-            </div>
-
-            <div className="flex items-center gap-6 pt-4">
-              <a
-                href="https://github.com/Bihari-Fernando"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="GitHub"
-              >
-                <Github className="h-6 w-6" />
-              </a>
-              <a
-                href=" www.linkedin.com/in/bihari-fernando-567973262"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="LinkedIn"
-              >
-                <Linkedin className="h-6 w-6" />
-              </a>
-              <a
-                href="biharifernando00@gmail.com"
-                className="text-muted-foreground hover:text-primary transition-colors"
-                aria-label="Email"
-              >
-                <Mail className="h-6 w-6" />
-              </a>
+            <div>
+              <h1 className="text-balance text-5xl font-bold leading-[1.08] tracking-tight text-foreground sm:text-6xl lg:text-7xl">
+                Bihari
+                <br />
+                Fernando<span className="text-primary">.</span>
+              </h1>
+              <h2 className="mt-5 text-xl font-semibold text-foreground sm:text-2xl">
+                Full Stack Software Engineer
+              </h2>
+              <p className="mt-2 text-base font-medium text-muted-foreground sm:text-lg">
+                Java <span className="text-primary">·</span> Spring Boot{" "}
+                <span className="text-primary">·</span> React{" "}
+                <span className="text-primary">·</span> Node.js
+              </p>
             </div>
           </div>
 
-          <div className="hidden lg:flex justify-center items-center">
-            <div className="relative">
-              <div className="w-72 h-72 rounded-full bg-primary/10 flex items-center justify-center">
-                <div className="w-64 h-64 rounded-full bg-primary/20 flex items-center justify-center">
-                  <div className="w-56 h-56 rounded-full bg-card border-2 border-primary/50 flex items-center justify-center overflow-hidden">
-                    <img
-                      src="/profile.jpg"
-                      alt="Profile"
-                      className="w-full h-full object-cover"
-                    />
-                  </div>
-                </div>
-              </div>
-              {/* Education Card */}
-              <div className="absolute -top-2 -right-20 w-46 h-24 bg-card border border-border rounded-lg p-3 shadow-lg">
-                <p className="text-xs text-muted-foreground">Education</p>
-                <p className="text-sm font-bold text-primary">
-                  BSc (Hons) Computer Science
-                </p>
-                <p className="text-xs text-muted-foreground">Undergraduate</p>
-              </div>
+          <p className="max-w-2xl text-base leading-8 text-muted-foreground sm:text-lg">
+            I build and maintain enterprise web applications, ERP workflows, and
+            secure REST APIs. My experience spans full-stack development,
+            transactional database workflows, automated testing, and Linux
+            production deployments.
+          </p>
 
-              {/* Projects & Skills Card */}
-              <div className="absolute -bottom-4 -left-4 w-36 h-24 bg-card border border-border rounded-lg p-3 shadow-lg">
-                <p className="text-xs text-muted-foreground">Projects</p>
-                <p className="text-2xl font-bold text-primary">7+</p>
-                <p className="text-xs text-muted-foreground">
-                  React • Next.js • Python • Express.js
-                </p>
-              </div>
-            </div>
+          <div className="flex flex-wrap gap-3">
+            <CVDownloadButton size="lg" />
+            <Button variant="outline" size="lg" asChild>
+              <Link href="#projects">View Projects</Link>
+            </Button>
+          </div>
+
+          <div className="flex items-center gap-5 pt-1">
+            <a
+              href="https://github.com/Bihari-Fernando"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground transition-colors hover:text-primary"
+              aria-label="GitHub profile"
+            >
+              <Github className="h-5 w-5" />
+            </a>
+            <a
+              href="https://linkedin.com/in/bihari-fernando-567973262"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-muted-foreground transition-colors hover:text-primary"
+              aria-label="LinkedIn profile"
+            >
+              <Linkedin className="h-5 w-5" />
+            </a>
+            <a
+              href="mailto:biharifernando00@gmail.com"
+              className="text-muted-foreground transition-colors hover:text-primary"
+              aria-label="Email Bihari Fernando"
+            >
+              <Mail className="h-5 w-5" />
+            </a>
           </div>
         </div>
 
-        <div className="flex justify-center mt-16 lg:mt-24">
-          <Link
-            href="#about"
-            className="animate-bounce text-muted-foreground hover:text-primary transition-colors"
-            aria-label="Scroll to About section"
-          >
-            <ArrowDown className="h-8 w-8" />
-          </Link>
+        <div className="relative mx-auto flex aspect-square w-full max-w-sm items-center justify-center lg:max-w-none">
+          <div className="absolute inset-[4%] rounded-full bg-primary/5" />
+          <div className="absolute inset-[9%] rounded-full border border-primary/15" />
+          <div className="absolute inset-[14%] rounded-full border border-border" />
+          <div className="relative aspect-square w-[min(62vw,16rem)] overflow-hidden rounded-full border-2 border-primary/40 bg-card p-1.5 shadow-2xl sm:w-64">
+            <Image
+              src="/profile.jpg"
+              alt="Portrait of Bihari Fernando"
+              width={640}
+              height={640}
+              sizes="(max-width: 640px) 62vw, 256px"
+              preload
+              className="h-full w-full rounded-full object-cover"
+            />
+          </div>
+          <div className="absolute right-0 top-[14%] max-w-44 rounded-lg border border-border bg-card px-3 py-2.5 shadow-lg sm:right-[2%] sm:px-4 sm:py-3">
+            <p className="text-xs text-muted-foreground">Education</p>
+            <p className="mt-1 text-sm font-bold leading-snug text-primary">
+              BSc (Hons) Computer Science
+            </p>
+            <p className="text-xs text-muted-foreground">University of Jaffna</p>
+          </div>
+          <div className="absolute bottom-[12%] left-0 max-w-44 rounded-lg border border-border bg-card px-3 py-2.5 shadow-lg sm:left-[2%] sm:px-4 sm:py-3">
+            <p className="text-xs text-muted-foreground">Projects</p>
+            <p className="mt-1 text-sm font-bold text-primary">
+              Enterprise & full stack
+            </p>
+            <p className="text-xs text-muted-foreground">
+              Java · React · Node.js
+            </p>
+          </div>
         </div>
       </div>
+
+      <Link
+        href="#about"
+        className="mx-auto mt-16 text-muted-foreground transition-colors hover:text-primary"
+        aria-label="Scroll to About section"
+      >
+        <ArrowDown className="h-5 w-5" />
+      </Link>
     </section>
   );
 }
